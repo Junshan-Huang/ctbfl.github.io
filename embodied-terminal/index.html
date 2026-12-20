@@ -180,7 +180,14 @@ kbd{font:600 14px var(--mono);background:#eef4fa;border:1px solid #c3d6e8;border
 #film{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0}#film h2{margin-bottom:28px}#film video{width:100%;display:block;border-radius:14px;aspect-ratio:16/9;background:#cfe7ff}#film .fl{margin-top:16px;color:#c9d3dc;font-size:15px}#film .fl a{color:#8cc4ff}
 #ssh{background:var(--ice);padding:clamp(64px,8vw,104px) 0}.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;margin-top:36px}.ways{width:100%;border-collapse:collapse;align-self:start;text-align:left}.ways th,.ways td{padding:17px 12px 17px 0;border-bottom:1px solid #8fbde6;font-weight:400}.ways thead th{padding-top:0;padding-bottom:12px;font-size:15px;color:#1d2f42;vertical-align:bottom}.ways tbody th{font-weight:700;font-size:18px}.ways a{display:inline-block;text-decoration:none;background:var(--ink);color:#fff;border-radius:7px;padding:4px 12px;margin:-4px 0;font-weight:600}.ways a:hover{background:#2a2d31}#ssh pre{font-size:14px}.code>span{position:absolute;left:20px;top:15px;font-size:15px;font-weight:600}@media(max-width:560px){.ways th,.ways td{padding-right:8px;font-size:15px}.ways tbody th{font-size:15px}.ways thead th{font-size:14px}.ways a{padding:4px 8px}}.sg p{color:#1d2f42}
 .code{position:relative;background:var(--ink);color:#e8edf1;border-radius:12px;margin:0 0 16px}.code pre{margin:0;padding:22px 20px;overflow-x:auto;font:14.5px/1.7 var(--mono);font-variant-ligatures:none}.code button{position:absolute;right:10px;top:10px;border:0;border-radius:7px;background:#3a3f45;color:#fff;font-size:14px;min-height:34px;padding:0 12px}.code.t pre{padding-top:54px}
-#install{padding:clamp(64px,8vw,104px) 0}#install p+p,#install .code+p{margin-top:12px}#install h3{font:700 22px Gabarito,sans-serif;margin:0 0 14px}#install .sg>div>p{color:#26313c;margin-bottom:16px}.steps{margin:0 0 20px;padding-left:1.4em}.steps li{padding-left:6px;margin-bottom:12px}.steps li::marker{font-weight:700}
+#install{padding:clamp(64px,8vw,104px) 0}#install p+p,#install .code+p{margin-top:12px}#install h3{font:700 22px Gabarito,sans-serif;margin:0;display:flex;align-items:center}
+#install .sg{grid-template-columns:minmax(0,1fr);gap:20px}
+#install .ic{background:#fff;border:1px solid #d3e7fa;border-radius:16px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:16px}
+#install .ic p{margin:0;color:#26313c}#install .ic .cta{align-self:flex-start}#install .ic .code{margin:0}#install .code pre{padding:50px 14px 18px;font-size:13px}
+#install .note{font-size:15px;color:#5b6773!important}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{border:1px solid #d3e7fa;background:var(--ice2);border-radius:8px;padding:6px 12px;font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#install .src{margin-top:28px}#install .src summary{cursor:pointer;font-weight:600;color:#26313c}#install .src .code{margin:16px 0 12px}#install .src p{color:#5b6773;font-size:15px}
+#install .sg>div>p{color:#26313c;margin-bottom:16px}.steps{margin:0 0 20px;padding-left:1.4em}.steps li{padding-left:6px;margin-bottom:12px}.steps li::marker{font-weight:700}
 footer{background:var(--ink);color:#c9d3dc;padding:44px 0;font-size:15px}footer .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}footer img{width:72px}footer a{color:#8cc4ff}
 @media(max-width:860px){.sg{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -203,28 +210,31 @@ footer{background:var(--ink);color:#c9d3dc;padding:44px 0;font-size:15px}footer 
 <p>Your computer must reach the gateway over SSH without a password, and the gateway must reach the target server the same way.</p></div></div></div></section>
 
 <section id="install"><div class="in"><h2>Install it</h2>
-<div class="sg"><div id="mac-install"><h3><svg class="os" aria-hidden="true"><use href="#i-apple"/></svg>macOS</h3><ol class="steps">
-<li><a href="https://github.com/Junshan-Huang/embodied-terminal/releases/latest">Download the latest DMG</a>. It runs on Apple Silicon Macs with macOS 13 or later, and Apple has notarized it.</li>
-<li>Open the disk image and drag <strong>Embodied Terminal</strong> into <strong>Applications</strong>.</li>
-<li>Later versions install from <strong>Embodied Terminal → Check for Updates…</strong>.</li></ol>
-<p>Media previews are on by default. Your Ghostty themes, fonts and key bindings use the same configuration options, which the <a href="https://ghostty.org/docs">Ghostty documentation</a> covers.</p></div>
-<div id="linux-install"><h3><svg class="os" aria-hidden="true"><use href="#i-linux"/></svg>Linux</h3>
-<p>Download a package from the <a href="https://github.com/Junshan-Huang/embodied-terminal/releases/latest">latest release</a>. Choose the DEB matching your Ubuntu release (24.04 LTS or 26.04, amd64), or use Flatpak on a compatible x86-64 system. Install only one package per user account.</p>
-<div class="code t"><span>Ubuntu 24.04 LTS</span><button data-copy>Copy</button><pre><code>sudo apt install ./embodied-terminal_0.3.0+linux15~ubuntu24.04.1_amd64.deb
-embodied-terminal</code></pre></div>
-<div class="code t"><span>Ubuntu 26.04</span><button data-copy>Copy</button><pre><code>sudo apt install ./embodied-terminal_0.3.0+linux15_amd64.deb
-embodied-terminal</code></pre></div>
-<div class="code t"><span>Flatpak with GNOME 50</span><button data-copy>Copy</button><pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-flatpak install --user flathub org.gnome.Platform//50
-flatpak install --user --bundle --or-update ./Embodied-Terminal-0.3.0-linux15-x86_64.flatpak
-flatpak run dev.embodied.terminal</code></pre></div>
-<p>If this is your first Flatpak on Ubuntu, restart once before opening the app. The <a href="https://github.com/Junshan-Huang/embodied-terminal/blob/main/docs/ubuntu-parity.md">Linux guide</a> covers updates, building the packages yourself, X11 and Wayland.</p></div></div>
-<div class="code t" style="margin-top:28px"><span>Or build the macOS app from source</span><button data-copy>Copy</button><pre><code>git clone https://github.com/Junshan-Huang/embodied-terminal.git
+<div class="sg">
+<div class="ic" id="mac-install"><h3><svg class="os" aria-hidden="true"><use href="#i-apple"/></svg>macOS</h3>
+<p>Apple Silicon, macOS 13 or later. Open the DMG and drag the app into Applications. Later versions arrive through <strong>Check for Updates…</strong>.</p>
+<a class="cta" href="https://github.com/Junshan-Huang/embodied-terminal/releases/latest"><svg class="os" aria-hidden="true"><use href="#i-apple"/></svg>Download the DMG</a></div>
+<div class="ic" id="linux-install"><h3><svg class="os" aria-hidden="true"><use href="#i-linux"/></svg>Linux</h3>
+<p>Pick your system and paste the commands. They download the package from the <a href="https://github.com/Junshan-Huang/embodied-terminal/releases/latest">latest release</a> and installs it.</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="u26">Ubuntu 26.04</button><button role="tab" aria-selected="false" data-tab="u24">Ubuntu 24.04</button><button role="tab" aria-selected="false" data-tab="fp">Flatpak</button></div>
+<div class="code" data-pane="u26"><button data-copy>Copy</button><pre><code>curl -fLO https://github.com/Junshan-Huang/embodied-terminal/releases/download/v0.3.0/embodied-terminal_0.3.0+linux15_amd64.deb
+sudo apt install ./embodied-terminal_0.3.0+linux15_amd64.deb</code></pre></div>
+<div class="code" data-pane="u24" hidden><button data-copy>Copy</button><pre><code>curl -fLO https://github.com/Junshan-Huang/embodied-terminal/releases/download/v0.3.0/embodied-terminal_0.3.0+linux15.ubuntu24.04.1_amd64.deb
+sudo apt install ./embodied-terminal_0.3.0+linux15.ubuntu24.04.1_amd64.deb</code></pre></div>
+<div class="code" data-pane="fp" hidden><button data-copy>Copy</button><pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak install -y --user flathub org.gnome.Platform//50
+curl -fLO https://github.com/Junshan-Huang/embodied-terminal/releases/download/v0.3.0/Embodied-Terminal-0.3.0-linux15-x86_64.flatpak
+flatpak install -y --user --bundle ./Embodied-Terminal-0.3.0-linux15-x86_64.flatpak</code></pre></div>
+<p class="note">The <a href="https://github.com/Junshan-Huang/embodied-terminal/blob/main/docs/ubuntu-parity.md">Linux guide</a> covers updates, X11 and Wayland, and building the packages yourself.</p></div>
+</div>
+<details class="src"><summary>Build the macOS app from source</summary>
+<div class="code"><button data-copy>Copy</button><pre><code>git clone https://github.com/Junshan-Huang/embodied-terminal.git
 cd embodied-terminal
 zig build -Demit-macos-app=false -Doptimize=ReleaseFast
 macos/build.nu --configuration ReleaseLocal
 open "macos/build/ReleaseLocal/Embodied Terminal.app"</code></pre></div>
-<p>The build has been tested with Zig 0.17.1, Xcode 27.0 and Nushell 0.117.0. If the Metal Toolchain is missing, run <code>xcodebuild -downloadComponent MetalToolchain</code> first.</p></div></section>
+<p>Tested with Zig 0.17.1, Xcode 27.0 and Nushell 0.117.0. If the Metal Toolchain is missing, run <code>xcodebuild -downloadComponent MetalToolchain</code> first.</p></details>
+</div></section>
 </main>
 <footer><div class="in"><img src="media/icon.png" alt=""><p>Embodied Terminal is open source under <a href="https://github.com/Junshan-Huang/embodied-terminal/blob/main/LICENSE">GPL-3.0-or-later</a>. It is an independent fork of <a href="https://github.com/ghostty-org/ghostty">Ghostty</a> and is not affiliated with the Ghostty project. Ghostty retains its <a href="https://github.com/Junshan-Huang/embodied-terminal/blob/main/LICENSES/Ghostty-MIT.txt">MIT license</a>. The robot model in the demo comes from <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a>.</p></div></footer>
 
@@ -266,6 +276,8 @@ win.addEventListener("dragover",e=>{if(mine){e.preventDefault();win.classList.ad
 for(const b of document.querySelectorAll("[data-copy]"))b.onclick=()=>navigator.clipboard.writeText(b.parentNode.querySelector("code").textContent).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)}).catch(()=>{b.textContent="Select the text to copy"});
 // The nav link to What’s new opens it.
 document.querySelector('nav a[href="#new"]').addEventListener("click",()=>{document.querySelector("#new details").open=true});
+// Install tabs
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{const box=b.closest(".ic");box.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));box.querySelectorAll("[data-pane]").forEach(d=>d.hidden=d.dataset.pane!==b.dataset.tab)}));
 // Feature loops load when they come near the screen and pause when they leave it.
 {const vs=document.querySelectorAll("video.loop");if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver" in window){
  const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const v=e.target;v.src=v.dataset.src;v.preload="auto";near.unobserve(v)}},{rootMargin:"600px 0px"});
